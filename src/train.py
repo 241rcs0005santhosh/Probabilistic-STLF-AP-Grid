@@ -27,6 +27,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 from common_tf import *
+from common_tf import _Tick
 from models import build_lstm_q, build_cnn_bigru_q, build_dtaq
 
 
