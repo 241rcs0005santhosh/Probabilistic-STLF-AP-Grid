@@ -99,7 +99,7 @@ def build_dtaq(input_shape, filters=64, dilations=None, lr=1e-3, steps_per_epoch
         dilations = [1, 2, 4, 8, 16]
 
     inp = keras.Input(shape=input_shape, name="sequence_input")
-    x   = layers.Conv1D(filters, 1, padding="same", name="input_projection")(inp)
+    x   = inp
 
     for block_id, dilation in enumerate(dilations, start=1):
         x = residual_tcn_block(
