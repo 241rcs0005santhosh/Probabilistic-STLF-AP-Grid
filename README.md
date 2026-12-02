@@ -117,7 +117,7 @@ The processed dataset is not redistributed in the repository because of the sour
 
 ### Obtaining Data
 * **Grid Demand Telemetry:** Historical 15-minute grid demand can be requested from the Andhra Pradesh State Load Despatch Centre ([APSLDC Portal](https://sldc.aptransco.co.in/)).
-* **Meteorological Data:** Surface weather observations (temperature, solar radiation, humidity, etc.) are sourced from the Visual Crossing Weather API for coordinates corresponding to the state load centers.
+* **Meteorological Data:** Surface weather observations (temperature, solar radiation, humidity, etc.) are sourced from the Visual Crossing Weather API for Hourly weather from the Visual Crossing Weather API for the location "vijayawada" (see "Reconstructing" below).
 
 ### File Format Requirements
 Save the processed dataset as `APSLDC_15min_Clean.xlsx` in the repository root (or specify its location via `P3_DATA`). The file must contain:
