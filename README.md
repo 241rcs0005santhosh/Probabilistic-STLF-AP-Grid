@@ -138,9 +138,11 @@ test 20% 29,212 (31 July 2024 17:00 to 31 May 2025 23:45).
 | Seed (42) and hyperparameters | Raw APSLDC demand and Visual Crossing weather values |
 | Nine trained checkpoints (`checkpoints/`) | |
 | Chronological partition manifest (`results/T01_partition_manifest.csv`) | |
-| Timestamp-level quantile predictions and CQR bounds, calibration and test, all 9 models (`results/predictions/`) | |
+| Timestamp-level quantile predictions and CQR bounds, calibration and test partitions, all 9 models (`results/predictions/`) | |
 | Strict-protocol results (`results/strict_C2_results.csv`) | |
 ---
+**Predictions format.** Columns: `timestamp`, `q0`–`q6` (raw quantile forecasts, MW), `cqr_lower` / `cqr_upper` (conformally calibrated 90% bounds). Observed demand is not included; join APSLDC demand on `timestamp` to re-score.
+
 ## Reconstructing `APSLDC_15min_Clean.xlsx`
 
 1. **Demand.** Obtain 15-minute `Actuals in MW` and the APSLDC forecast for 1 Apr 2021 – 31 May 2025 from APSLDC (146,110 rows; 27 Aug 2021 00:00 and 12:00 are absent and not filled).
