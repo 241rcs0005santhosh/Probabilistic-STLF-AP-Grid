@@ -124,7 +124,7 @@ Save the processed dataset as `APSLDC_15min_Clean.xlsx` in the repository root (
 1. Datetime: timestamps at 15-minute intervals; the two absent timestamps (27 Aug 2021, 00:00 and 12:00) are not filled.
 2. `Actuals in MW` (or `Actual_MW`): Net system demand in Megawatts.
 3. 25 meteorological and temporal feature columns:
-   `TEMP`, `feelslike`, `dew`, `humidity`, `precip`, `precipprob`, `windgust`, `windspeed`, `winddir`, `sealevelpressure`, `cloudcover`, `visibility`, `solarradiation`, `solarenergy`, `uvindex`, `severerisk`, `conditions`, `icon`, `preciptype`, `DAY NAME`, `holiday_status`, `hour`, `dow`, `is_weekend`.
+   `TEMP`, `feelslike`, `dew`, `humidity`, `precip`, `precipprob`, `windgust`, `windspeed`, `winddir`, `sealevelpressure`, `cloudcover`, `visibility`, `solarradiation`, `solarenergy`, `uvindex`, `severerisk`, `conditions`, `icon`, `preciptype`, `DAY NAME`, `holiday_status`, `hour`, `dow`, `is_weekend`, `APSLDC_Forecast_MW` .
 
 ### Chronological Splitting Protocol
 training 72% 105,165 windows (1 April 2021 12:00 to 31 March 2024 23:30), 
@@ -140,17 +140,17 @@ test 20% 29,212 (31 July 2024 17:00 to 31 May 2025 23:45).
 | Chronological partition manifest (`results/T01_partition_manifest.csv`) | |
 | Timestamp-level quantile predictions and CQR bounds, calibration and test partitions, all 9 models (`results/predictions/`) | |
 | Strict-protocol results (`results/strict_C2_results.csv`) | |
----
+
 **Predictions format.** Columns: `timestamp`, `q0`–`q6` (raw quantile forecasts, MW), `cqr_lower` / `cqr_upper` (conformally calibrated 90% bounds). Observed demand is not included; join APSLDC demand on `timestamp` to re-score.
 
-## Reconstructing `APSLDC_15min_Clean.xlsx`
+### Reconstructing `APSLDC_15min_Clean.xlsx`
 
 1. **Demand.** Obtain 15-minute `Actuals in MW` and the APSLDC forecast for 1 Apr 2021 – 31 May 2025 from APSLDC (146,110 rows; 27 Aug 2021 00:00 and 12:00 are absent and not filled).
 2. **Weather.** Download hourly Visual Crossing data for location `vijayawada`, unit group `us`, timezone IST (local time), same period.
 3. **Alignment.** Repeat each hourly weather value across the four 15-minute demand steps of that hour (key: `yyyy-mm-dd hh`, IST).
 4. **Calendar.** Add `hour`, `dow`, `is_weekend`, `DAY NAME` and `holiday_status` (`PUBLIC HOLIDAY` / `NO HOLIDAY`).
 5. **Check.** `src/common.py::load_data` derives the remaining features and asserts 26. The rebuilt file must reproduce the row counts and timestamps in `results/T01_partition_manifest.csv`.
-
+---
 ## 6. Execution Sequence & Reproduction Steps
 
 All experiments can be executed either via the master runner or through step-by-step modular scripts.
