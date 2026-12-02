@@ -218,11 +218,13 @@ python src/s08_weather_lag_diagnostic.py
 #### Step 9: Component Ablation Study
 Sequentially evaluates TCN-Point $\to$ TCN-Q $\to$ DTAQ-noCQR $\to$ DTAQ-CQR:
 ```bash
-python src/s09_component_ablation.py
+python src/s09_component_ablation.py 
 ```
-
+#### Step 10: Export Timestamp-Level Predictions
+```bash
+python src/export_predictions.py
+```
 ---
-
 ## 7. Running Individual Experiments (C1, C2, C3)
 
 To inspect or execute each experimental condition independently:
